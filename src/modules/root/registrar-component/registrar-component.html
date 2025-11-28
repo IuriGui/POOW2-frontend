@@ -1,0 +1,89 @@
+<mat-vertical-stepper [linear]="true" #stepper>
+  <mat-step [stepControl]="objetivo">
+
+    <form [formGroup]="objetivo">
+      <ng-template matStepLabel>Objetivo</ng-template>
+
+
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" autocomplete="email" formControlName="email">
+        <mat-error>
+          Email é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-radio-group formControlName="role">
+        <mat-radio-button value="candidato">Desejo encontrar oportunidades</mat-radio-button>
+        <mat-radio-button value="recrutador">Desejo publicar oportunidades</mat-radio-button>
+      </mat-radio-group>
+
+      <div>
+        <button mat-button matStepperNext>Próximo</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="dadosPessoais">
+    <form [formGroup]="dadosPessoais">
+      <ng-template matStepLabel>Dados Pessoais</ng-template>
+
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Nome</mat-label>
+        <input matInput type="text" formControlName="nome">
+        <mat-error>
+          Nome é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Telefone</mat-label>
+        <input matInput type="text" formControlName="telefone">
+        <mat-error>
+          Telefone é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Data de nascimento</mat-label>
+        <input matInput type="date" formControlName="nascimento">
+      </mat-form-field>
+
+      @if(objetivo.get('role')?.value == "candidato"){
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Link do seu currículo</mat-label>
+          <input matInput type="text" formControlName="url">
+        </mat-form-field>
+      }
+
+      @if(objetivo.get('role')?.value == "recrutador"){
+        <mat-step>
+          <ng-template matStepLabel>Companhia</ng-template>
+
+          <p>Cadastro finalizado!</p>
+
+          <button mat-button matStepperPrevious>Voltar</button>
+          <button mat-button (click)="finish()">Concluir</button>
+        </mat-step>
+      }
+
+
+
+
+
+      <div>
+        <button mat-button matStepperPrevious>Voltar</button>
+        <button mat-button matStepperNext>Próximo</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step>
+    <ng-template matStepLabel>Senha</ng-template>
+
+    <p>Cadastro finalizado!</p>
+
+    <button mat-button matStepperPrevious>Voltar</button>
+    <button mat-button (click)="finish()">Concluir</button>
+  </mat-step>
+</mat-vertical-stepper>
