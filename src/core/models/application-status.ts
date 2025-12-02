@@ -1,0 +1,8 @@
+export enum ApplicationStatus {
+  APPLIED = 'APPLIED',
+  VIEWED = 'VIEWED',
+  REJECTED = 'REJECTED',
+  INTERVIEW = 'INTERVIEW',
+  HIRED = 'HIRED',
+  WITHDRAWN = 'WITHDRAWN'
+}

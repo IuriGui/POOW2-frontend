@@ -36,4 +36,7 @@ export class OportunidadeService {
     return this.http.get<Oportunidade>(env.apiUrl + "/opportunities/" + id)
   }
 
+
+
+
 }

@@ -1,0 +1,99 @@
+<div class="container my-5">
+  <h1 class="mb-4">
+    {{ userFromToken?.cid ? 'Inscrições da Vaga' : 'Minhas Candidaturas' }}
+  </h1>
+
+  <div class="applications-grid">
+    @if (applications?.length !== 0) {
+      @for (app of paginated; track app.id) {
+        <mat-card class="job-card gap-4">
+          <mat-card-header>
+            <div mat-card-avatar class="job-avatar"></div>
+            <mat-card-title class="mb-3">{{ app.opportunity?.title }}</mat-card-title>
+            <mat-card-subtitle>{{ app.opportunity?.company?.companyName }}
+              — {{ !(app.opportunity) || app.opportunity.remote ? 'Remoto' : 'Presencial' }}
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content class="mt-1">
+            <p><strong>Status:</strong> {{ app.status }}</p>
+            <p><strong>Data de Aplicação:</strong> {{ app.appliedAt | date:'dd/MM/yyyy HH:mm' }}</p>
+            <p><strong>Remoto:</strong> {{ !(app.opportunity) || app.opportunity.remote ? 'Sim' : 'Não' }}</p>
+
+            @if (userFromToken?.cid) {
+              <div class="recruiter-actions mt-3">
+
+                <p><strong>Candidato:</strong> {{ app.candidate?.fullName }}</p>
+
+                <p>
+                  <strong>Currículo:</strong>
+                  @if (app.candidate?.resumeUrl) {
+                    <a [href]="app.candidate?.resumeUrl" target="_blank">Abrir Currículo</a>
+                  } @else {
+                    <span>Não enviado</span>
+                  }
+                </p>
+
+                <div class="action-buttons mt-2">
+
+                  <!-- Marcar como visto -->
+                  <button mat-stroked-button color="primary" (click)="marcarComoVisto(app.id)">
+                    <mat-icon>visibility</mat-icon>
+                    Marcar como visto
+                  </button>
+
+                  <!-- Aprovar para entrevista -->
+                  <button mat-raised-button color="primary" (click)="aprovarCandidato(app.id)">
+                    <mat-icon>check</mat-icon>
+                    Entrevista
+                  </button>
+
+                  <!-- Reprovar -->
+                  <button mat-raised-button color="warn" (click)="reprovarCandidato(app.id)">
+                    <mat-icon>close</mat-icon>
+                    Reprovar
+                  </button>
+
+                  <!-- Marcar como contratado -->
+                  <button mat-raised-button color="accent" (click)="marcarComoContratado(app.id)">
+                    <mat-icon>done_all</mat-icon>
+                    Contratado
+                  </button>
+
+                </div>
+
+              </div>
+            }
+
+
+          </mat-card-content>
+
+          @if (userFromToken?.cid) {
+
+          } @else {
+            <mat-card-actions>
+              <!--            <button mat-raised-button color="primary" (click)="verDetalhes(app.opportunity.id)">-->
+              <!--              Ver Oportunidade-->
+              <!--            </button>-->
+              <button mat-button color="warn" (click)="cancelarCandidatura(app.id)">
+                <mat-icon>cancel</mat-icon>
+                Cancelar Candidatura
+              </button>
+            </mat-card-actions>
+          }
+
+
+        </mat-card>
+      }
+    } @else {
+      <span>Nenhuma inscrição registrada</span>
+    }
+  </div>
+
+  <mat-paginator class="d-flex align-self-end"
+                 [length]="applications?.length"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[2, 6, 10]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+</div>

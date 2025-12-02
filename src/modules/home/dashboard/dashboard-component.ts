@@ -54,12 +54,12 @@ export class DashboardComponent {
   }
 
   userFromToken: Usuario | null = null
+  perfil : Perfil | null = null
   oportunidades: Oportunidade[] = [];
 
   ngOnInit() {
-    const raw = localStorage.getItem('auth_user');
 
-    this.userFromToken = raw ? JSON.parse(raw) : null;
+    this.userFromToken = this.auth.getUserFromToken();
 
 
     if (this.userFromToken?.cid) {
@@ -84,6 +84,8 @@ export class DashboardComponent {
           console.error('Erro ao buscar oportunidades:', err);
         }
       });
+
+
     }
   }
 

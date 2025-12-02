@@ -76,110 +76,114 @@
 
       <mat-divider></mat-divider>
 
-      <div class="px-2 py-2 pt-3 border">
-        <strong>Experiência:</strong>&nbsp;
-        @if (perfil && perfil.experiences?.length !== 0) {
+      @if (userFromToken?.cid) {
 
-          <div class="exp-container">
+      } @else {
+        <div class="px-2 py-2 pt-3 border">
+          <strong>Experiência:</strong>&nbsp;
+          @if (perfil && perfil.experiences?.length !== 0) {
 
-            @for (exp of paginatedExperiences; track exp.id) {
-              <mat-card class="exp-card">
+            <div class="exp-container">
 
-                <mat-card-title>{{ exp.jobTitle }} - {{ exp.companyName }}</mat-card-title>
+              @for (exp of paginatedExperiences; track exp.id) {
+                <mat-card class="exp-card">
 
-                <mat-card-content>
-                  <p>
-                    <strong>Periodo</strong>
-                    {{ exp.startDate | date:'dd/MM/yyyy' }} –
-                    {{ exp.endDate ? (exp.endDate | date:'dd/MM/yyyy') : 'Atual' }}
-                  </p>
-                </mat-card-content>
+                  <mat-card-title>{{ exp.jobTitle }} - {{ exp.companyName }}</mat-card-title>
 
-                <mat-card-actions>
-                  <button mat-button (click)="editarExp(exp)">
-                    <mat-icon>edit</mat-icon>
-                    Editar
-                  </button>
+                  <mat-card-content>
+                    <p>
+                      <strong>Periodo</strong>
+                      {{ exp.startDate | date:'dd/MM/yyyy' }} –
+                      {{ exp.endDate ? (exp.endDate | date:'dd/MM/yyyy') : 'Atual' }}
+                    </p>
+                  </mat-card-content>
 
-                  <button mat-button (click)="excluirExp(exp.id)">
-                    <mat-icon>delete</mat-icon>
-                    Excluir
-                  </button>
-                </mat-card-actions>
-              </mat-card>
-            }
+                  <mat-card-actions>
+                    <button mat-button (click)="editarExp(exp)">
+                      <mat-icon>edit</mat-icon>
+                      Editar
+                    </button>
 
-            <mat-paginator
-              [length]="perfil.experiences?.length"
-              [pageSize]="expPageSize"
-              [pageSizeOptions]="[2, 5, 10]"
-              (page)="onExpPageChange($event)">
-            </mat-paginator>
+                    <button mat-button (click)="excluirExp(exp.id)">
+                      <mat-icon>delete</mat-icon>
+                      Excluir
+                    </button>
+                  </mat-card-actions>
+                </mat-card>
+              }
 
-          </div>
+              <mat-paginator
+                [length]="perfil.experiences?.length"
+                [pageSize]="expPageSize"
+                [pageSizeOptions]="[2, 5, 10]"
+                (page)="onExpPageChange($event)">
+              </mat-paginator>
 
-        } @else {
-          Sem experiência
-        }
-        <button mat-button (click)="addExp()">
-          <mat-icon>add</mat-icon>
-          Adicionar
-        </button>
-      </div>
+            </div>
 
-      <mat-divider></mat-divider>
+          } @else {
+            Sem experiência
+          }
+          <button mat-button (click)="addExp()">
+            <mat-icon>add</mat-icon>
+            Adicionar
+          </button>
+        </div>
 
-      <div class="px-2 py-2 pt-3 border">
-        <strong>Formação:</strong>&nbsp;
-        @if (perfil && perfil.academicHistory?.length !== 0) {
+        <mat-divider></mat-divider>
 
-          <div class="exp-container">
+        <div class="px-2 py-2 pt-3 border">
+          <strong>Formação:</strong>&nbsp;
+          @if (perfil && perfil.academicHistory?.length !== 0) {
 
-            @for (acad of paginatedFormacoes; track acad.id;) {
-              <mat-card class="exp-card">
+            <div class="exp-container">
 
-                <mat-card-title>{{ acad.institutionName }} - {{ acad.courseName }}</mat-card-title>
+              @for (acad of paginatedFormacoes; track acad.id; ) {
+                <mat-card class="exp-card">
+
+                  <mat-card-title>{{ acad.institutionName }} - {{ acad.courseName }}</mat-card-title>
 
 
-                <mat-card-content>
-                  <p>
-                    <strong>Periodo</strong>
-                    {{ acad.startDate | date:'dd/MM/yyyy' }} –
-                    {{ acad.endDate ? (acad.endDate | date:'dd/MM/yyyy') : 'Cursando' }}
-                  </p>
-                </mat-card-content>
+                  <mat-card-content>
+                    <p>
+                      <strong>Periodo</strong>
+                      {{ acad.startDate | date:'dd/MM/yyyy' }} –
+                      {{ acad.endDate ? (acad.endDate | date:'dd/MM/yyyy') : 'Cursando' }}
+                    </p>
+                  </mat-card-content>
 
-                <mat-card-actions>
-                  <button mat-button (click)="editAcad(acad)">
-                    <mat-icon>edit</mat-icon>
-                    Editar
-                  </button>
+                  <mat-card-actions>
+                    <button mat-button (click)="editAcad(acad)">
+                      <mat-icon>edit</mat-icon>
+                      Editar
+                    </button>
 
-                  <button mat-button (click)="excluirAcad(acad.id)">
-                    <mat-icon>delete</mat-icon>
-                    Excluir
-                  </button>
-                </mat-card-actions>
-              </mat-card>
-            }
+                    <button mat-button (click)="excluirAcad(acad.id)">
+                      <mat-icon>delete</mat-icon>
+                      Excluir
+                    </button>
+                  </mat-card-actions>
+                </mat-card>
+              }
 
-            <mat-paginator
-              [length]="perfil.academicHistory?.length"
-              [pageSize]="acadPageSize"
-              [pageSizeOptions]="[2, 5, 10]"
-              (page)="onAcadPageChange($event)">
-            </mat-paginator>
+              <mat-paginator
+                [length]="perfil.academicHistory?.length"
+                [pageSize]="acadPageSize"
+                [pageSizeOptions]="[2, 5, 10]"
+                (page)="onAcadPageChange($event)">
+              </mat-paginator>
 
-          </div>
+            </div>
 
-        } @else {
-          Sem formação
-        }
-        <button mat-button (click)="addAcad()">
-          <mat-icon>add</mat-icon>
-          Adicionar
-        </button>
-      </div>
+          } @else {
+            Sem formação
+          }
+          <button mat-button (click)="addAcad()">
+            <mat-icon>add</mat-icon>
+            Adicionar
+          </button>
+        </div>
+      }
 
 
     </mat-card-content>

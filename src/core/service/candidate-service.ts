@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {env} from '../../environment/environment';
+import {Application} from '../models/application';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +18,11 @@ export class CandidateService {
 
 
   cancelarInscricao(id: any) {
-    console.log(id)
     return this.http.delete<any>(env.apiUrl + `/me/applications/${id}`)
   }
+
+  getAllInscricao(){
+    return this.http.get<Application[]>(env.apiUrl + `/me/applications`)
+  }
+
 }

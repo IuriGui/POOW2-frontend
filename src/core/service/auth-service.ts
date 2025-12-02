@@ -1,34 +1,52 @@
 import { Injectable } from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {HttpClient} from '@angular/common/http';
-import {env} from '../../environment/environment';
-import {Usuario} from '../models/usuario';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { env } from '../../environment/environment';
+import { Usuario } from '../models/usuario';
+import { UserService } from './user-service';
+import { tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly TOKEN_KEY = 'auth_token';
-  private readonly USER_KEY = 'auth_user';
-  private readonly USERNAME = 'username'
 
-  constructor(private httpClient: HttpClient, private router: Router, private route: ActivatedRoute) {
-  }
+  private readonly TOKEN_KEY = 'auth_token';
+  private readonly USER_KEY = 'auth_user';      // usuário completo (/me)
+  private readonly TOKEN_USER = 'token_user';   // usuário do token (claims jwt)
+
+  constructor(
+    private httpClient: HttpClient,
+    private router: Router,
+    private route: ActivatedRoute,
+    private userService: UserService
+  ) {}
+
+  // ========================
+  // LOGIN / LOGOUT
+  // ========================
 
   login(email: string, senha: string) {
-    return this.httpClient.post<any>(env.apiUrl + "/login", {email, senha});
+    return this.httpClient.post<any>(`${env.apiUrl}/login`, { email, senha });
   }
+
   logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.USER_KEY);
+    localStorage.removeItem(this.TOKEN_USER);
     this.router.navigate(['/login']);
   }
 
+  // ========================
+  // TOKEN
+  // ========================
+
   setToken(token: string) {
     localStorage.setItem(this.TOKEN_KEY, token);
+
     const user = this.userFromToken(token);
     if (user) {
-      localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+      localStorage.setItem(this.TOKEN_USER, JSON.stringify(user));
     }
   }
 
@@ -40,23 +58,22 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  // ========================
+  // USUÁRIO DO BACKEND (/me)
+  // ========================
 
   loadUserInfo() {
-    const token = this.getToken();
-
-    this.httpClient.get<Usuario>(`${env.apiUrl}/me/profile`)
-      .subscribe({
-      next: usuario => {
+    return this.userService.getProfile().pipe(
+      tap(usuario => {
         localStorage.setItem(this.USER_KEY, JSON.stringify(usuario));
-      },
-      error: err => console.error("Erro ao carregar /me:", err)
-    });
+      })
+    );
   }
-
 
   getUser(): Usuario | null {
     const raw = localStorage.getItem(this.USER_KEY);
     if (!raw) return null;
+
     try {
       return JSON.parse(raw) as Usuario;
     } catch {
@@ -64,7 +81,11 @@ export class AuthService {
     }
   }
 
-   userFromToken(token: string): Usuario | null {
+  // ========================
+  // USUÁRIO DO TOKEN (claims)
+  // ========================
+
+  userFromToken(token: string): Usuario | null {
     try {
       const payload = token.split('.')[1];
       if (!payload) return null;
@@ -78,17 +99,28 @@ export class AuthService {
         nome: undefined,
         role: decoded.role ?? undefined,
         pid: decoded.pid ?? undefined,
-        cid: decoded.cid ?? undefined
+        cid: decoded.cid ?? undefined,
       } as Usuario;
 
-    } catch (e) {
+    } catch {
       return null;
     }
   }
 
+  getUserFromToken(): Usuario | null {
+    const raw = localStorage.getItem(this.TOKEN_USER);
+    if (!raw) return null;
 
+    try {
+      return JSON.parse(raw) as Usuario;
+    } catch {
+      return null;
+    }
+  }
 
-
+  // ========================
+  // REDIRECT
+  // ========================
 
   redirect() {
     this.route.queryParams.subscribe(params => {
@@ -96,7 +128,4 @@ export class AuthService {
       this.router.navigateByUrl(returnUrl);
     });
   }
-
-
-
 }

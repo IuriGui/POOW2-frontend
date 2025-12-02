@@ -18,24 +18,25 @@ import {Perfil} from '../../core/models/perfil';
 export class HomeComponent {
 
   dadosUser: Perfil | null = null;
-  userFromToken: Usuario | null = null
+  userFromToken: Usuario | null = null;
 
-  constructor(private auth: AuthService, private userService: UserService) {
-  }
+  constructor(private auth: AuthService, private userService: UserService) {}
 
   ngOnInit() {
-    this.dadosUser = this.auth.getUser();
-    this.userFromToken = this.auth.userFromToken(this.auth.getToken() ?? ``);
+    // usuário do token (sempre disponível)
+    this.userFromToken = this.auth.getUserFromToken();
 
-    console.log('Usuário armazenado localmente:', this.dadosUser);
-    console.log('Usuário decodificado do token:', this.userFromToken);
-
+    // usuário completo (precisa do /me)
+    this.auth.loadUserInfo().subscribe({
+      next: () => {
+        this.dadosUser = this.auth.getUser();
+        console.log("Perfil carregado:", this.dadosUser);
+      },
+      error: err => console.error("Erro ao carregar perfil:", err)
+    });
   }
 
-  protected logout() {
+  logout() {
     this.auth.logout();
   }
-
-
-  // protected readonly name = name;
 }

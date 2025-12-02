@@ -23,6 +23,8 @@ import {AddFormacaoComponent} from '../../auxiliares/modais/add-formacao-compone
 import {
   EditInfoPessoalComponent
 } from '../../auxiliares/modais/edit-info-pessoal-component/edit-info-pessoal-component';
+import {Usuario} from '../../../core/models/usuario';
+import {AuthService} from '../../../core/service/auth-service';
 
 
 @Component({
@@ -49,12 +51,15 @@ import {
 })
 export class PerfilComponent {
 
-  constructor(private userService: UserService, private dialog: MatDialog) {
+  constructor(private userService: UserService, private dialog: MatDialog, private auth : AuthService) {
   }
 
   perfil: Perfil | null = null;
+  userFromToken: Usuario | null = null;
 
   ngOnInit() {
+    this.userFromToken = this.auth.getUserFromToken();
+
     this.userService.getProfile().subscribe({
       next: (res) => {
         console.log(res)

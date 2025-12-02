@@ -50,16 +50,23 @@
       </mat-card-content>
 
       <mat-card-actions>
-        <button mat-flat-button color="primary" (click)="inscrever(oportunidade.id)">
-          <mat-icon>
+
+        @if (userFromToken?.cid){
+          <button mat-raised-button color="warn" (click)="verInscricoes(oportunidade)">
+            <mat-icon>description</mat-icon>
+            Ver Inscrições
+          </button>
+        } @else{
+          <button mat-flat-button color="primary" (click)="inscrever(oportunidade.id)">
+            <mat-icon>
             <span class="material-symbols-outlined">
               how_to_reg
             </span>
-          </mat-icon>Candidatar-se</button>
-        <button mat-flat-button color="warn" class="btn-red" (click)="cancelar(oportunidade.id)">
-          <mat-icon>cancel</mat-icon>
-          Cancelar Inscrição
-        </button>
+            </mat-icon>Candidatar-se</button>
+        }
+
+
+
       </mat-card-actions>
 
 
