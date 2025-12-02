@@ -1,0 +1,74 @@
+
+<div class="container my-5">
+
+  @if (oportunidade) {
+
+    <mat-card class="job-card gap-4">
+
+      <mat-card-header>
+        <div mat-card-avatar class="job-avatar"></div>
+
+        <mat-card-title class="mb-2">
+          {{ oportunidade.title }}
+        </mat-card-title>
+
+        <mat-card-subtitle>
+          {{ oportunidade.company?.companyName }} — {{ oportunidade.jobArea?.name }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="mt-2">
+        <p><strong>Descrição:</strong> {{ oportunidade.description }}</p>
+        <p><strong>Requisitos:</strong> {{ oportunidade.requirements }}</p>
+        <p><strong>Benefícios:</strong> {{ oportunidade.benefits }}</p>
+        <p><strong>Salário:</strong> R$ {{ oportunidade.salary | number:'1.2-2' }}</p>
+        <p><strong>Carga horária:</strong> {{ oportunidade.workloadHours }} horas/semana</p>
+
+        <p>
+          <strong>Localização:</strong>
+          {{ oportunidade.address?.city }},
+          {{ oportunidade.address?.stateCode }} —
+          {{ oportunidade.address?.street }},
+          {{ oportunidade.address?.district }},
+          {{ oportunidade.address?.zipCode }}
+        </p>
+
+        <p>
+          <strong>Remoto:</strong>
+          {{ oportunidade.remote ? 'Sim' : 'Não' }}
+        </p>
+
+        <p>
+          <strong>Publicado em:</strong>
+          {{ oportunidade.publishedAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+
+        <p>
+          <strong>Expira em:</strong>
+          {{ oportunidade.expiresAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-flat-button color="primary" (click)="inscrever(oportunidade.id)">
+          <mat-icon>
+            <span class="material-symbols-outlined">
+              how_to_reg
+            </span>
+          </mat-icon>Candidatar-se</button>
+        <button mat-flat-button color="warn" class="btn-red" (click)="cancelar(oportunidade.id)">
+          <mat-icon>cancel</mat-icon>
+          Cancelar Inscrição
+        </button>
+      </mat-card-actions>
+
+
+    </mat-card>
+
+  } @else {
+
+    <p class="text-muted">Nenhuma oportunidade carregada.</p>
+
+  }
+
+</div>

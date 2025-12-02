@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Portal de Vagas</a>
+    <button class="navbar-toggler" type="button"  data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" routerLink="dashboard">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center flex-row justify-content-center">
+        <p class="mb-0 m-2">{{ dadosUser?.fullName  }}</p>
+
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="User menu">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item routerLink="perfil">Perfil</button>
+          @if (userFromToken?.cid){
+            <button mat-menu-item>Minhas oportunidades</button>
+          } @else {
+            <button mat-menu-item>Minhas inscrições</button>
+          }
+
+          <button mat-menu-item (click)="logout()">Sair</button>
+        </mat-menu>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+

@@ -1,0 +1,52 @@
+<div class="container p-5">
+  <form [formGroup]="addressForm" (ngSubmit)="submit()" class="form-container d-flex flex-column">
+    <h5>Adicionar endereço</h5>
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Rua</mat-label>
+      <input matInput formControlName="street">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Número</mat-label>
+      <input matInput formControlName="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Bairro</mat-label>
+      <input matInput formControlName="district">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>CEP</mat-label>
+      <input matInput formControlName="zipCode">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Cidade</mat-label>
+      <input matInput formControlName="city">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Estado</mat-label>
+      <input matInput formControlName="stateCode">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Complemento</mat-label>
+      <input matInput formControlName="complement">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit">
+      @if (editingAddressId != null){
+        Salvar Alterações
+      } @else {
+        Salvar Endereço
+      }
+
+    </button>
+
+  </form>
+</div>
+
+
+

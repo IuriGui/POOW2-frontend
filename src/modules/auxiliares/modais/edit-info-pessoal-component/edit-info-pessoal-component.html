@@ -1,0 +1,28 @@
+<div class="container p-5">
+  <form [formGroup]="formGroup" (ngSubmit)="submit()" class="form-container">
+    <h5>Adicionar Formação</h5>
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Nome</mat-label>
+      <input type="text" matInput formControlName="fullName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Data de nascimento</mat-label>
+      <input matInput type="date" formControlName="birthDate">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Número de telefone</mat-label>
+      <input type="tel" placeholder="(XX) XXXXX-XXXX" matInput formControlName="phone" mask="(00) 00000-0000">
+    </mat-form-field>
+
+
+    <button mat-flat-button color="primary" type="submit">
+      Salvar alterações
+    </button>
+
+  </form>
+</div>
+
+
+

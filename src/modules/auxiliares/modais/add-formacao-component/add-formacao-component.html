@@ -1,0 +1,32 @@
+<div class="container p-5">
+  <form [formGroup]="academicForm" (ngSubmit)="submit()" class="form-container">
+    <h5>Adicionar Formação</h5>
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Instituição</mat-label>
+      <input type="text" matInput formControlName="institutionName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Curso</mat-label>
+      <input matInput type="text" formControlName="courseName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Data de inicio</mat-label>
+      <input matInput type="date" formControlName="startDate">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Término</mat-label>
+      <input matInput type="date" formControlName="endDate">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit">
+      Adicionar Formação
+    </button>
+
+  </form>
+</div>
+
+
+

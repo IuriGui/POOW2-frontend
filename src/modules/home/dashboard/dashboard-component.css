@@ -1,0 +1,90 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.job-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.job-avatar {
+  background-color: #3f51b5;
+  border-radius: 50%;
+}
+
+.candidate-card {
+  border: 1px solid #e0e0e0;
+}
+
+mat-card-content p {
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+
+/* Card padrão */
+.job-card {
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* Efeito hover suave */
+.job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Espaçamento interno do conteúdo */
+mat-card-content p {
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+/* Títulos */
+mat-card-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Subtítulo com espaçamento menor */
+mat-card-subtitle {
+  margin-bottom: 1rem !important;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* Botões alinhados e com espaçamento */
+mat-card-actions {
+  padding-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Botão adicionar no topo */
+button[mat-raised-button] {
+  padding: 0.6rem 1.4rem;
+}
+
+/* Container geral */
+.container {
+  padding-bottom: 2rem;
+}
+
+/* Espaço entre header do grid e o paginator */
+mat-paginator {
+  margin-top: 2rem;
+}

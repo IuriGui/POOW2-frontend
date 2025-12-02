@@ -45,7 +45,8 @@ export class LoginComponent {
       this.authService.login(email, senha).subscribe({
         next: (response: { token: any; }) => {
           console.log('Login com sucesso, token', response.token);
-          //this.authService.setToken(response.token);
+          this.authService.setToken(response.token);
+          //this.authService.loadUserInfo();
           this.router.navigate(['/home']);
         },
         error: (err: any) => {

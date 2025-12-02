@@ -1,0 +1,37 @@
+<div class="container p-5">
+  <form [formGroup]="expForm" (ngSubmit)="submit()" class="form-container d-flex flex-column">
+    <h5>Adicionar experiência profissional</h5>
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Cargo</mat-label>
+      <input type="text" matInput formControlName="jobTitle">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Empresa</mat-label>
+      <input matInput type="text" formControlName="companyName">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Data de inicio</mat-label>
+      <input matInput type="date" formControlName="startDate">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="p-3">
+      <mat-label>Término</mat-label>
+      <input matInput type="date" formControlName="endDate">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit">
+      @if (editingExpId !== null){
+        Salvar alterações
+      } @else{
+        Adicionar experiência
+
+      }
+    </button>
+
+  </form>
+</div>
+
+
+

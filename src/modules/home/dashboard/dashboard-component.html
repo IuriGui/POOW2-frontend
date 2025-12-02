@@ -1,0 +1,77 @@
+<div class="container my-5">
+  <h1 class="mb-4">
+    @if (userFromToken?.cid) {
+      Meus Processos seletivos
+    } @else {
+      Oportunidades
+    }
+
+  </h1>
+  <div class="p-4 d-flex flex-row justify-content-end">
+
+    @if(userFromToken?.cid){
+      <button mat-raised-button (click)="createOportunidade()">
+        <mat-icon>add</mat-icon>
+        Adicionar
+      </button>
+    }
+
+
+  </div>
+  <div class="jobs-grid">
+    @if (oportunidades.length !== 0) {
+      @for (job of paginated; track job.id) {
+        <mat-card class="job-card gap-4">
+          <mat-card-header>
+            <div mat-card-avatar class="job-avatar"></div>
+            <mat-card-title class="mb-3">{{ job.title }}</mat-card-title>
+            <mat-card-subtitle>{{job.company?.companyName}}  - {{job.jobArea?.name}}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content class="mt-1">
+            <p><strong>Descrição:</strong>{{ job.description }}</p>
+            <p><strong>Requisitos:</strong> {{ job.requirements }}</p>
+            <p><strong>Benefícios:</strong> {{ job.benefits }}</p>
+            <p><strong>Salário:</strong> R${{ job.salary | number:'1.2-2' }}</p>
+            <p><strong>Carga horária:</strong> {{ job.workloadHours }} horas/semana</p>
+            <p><strong>Localização:</strong> {{ job.address?.city }}, {{ job.address?.stateCode }}</p>
+            <p><strong>Remoto:</strong> {{ job.remote === true ? "sim" : "Não" }}</p>
+          </mat-card-content>
+
+          @if (userFromToken?.cid) {
+            <mat-card-actions>
+              <button mat-button color="primary" (click)="updateOportunidade(job)">
+                <mat-icon>edit</mat-icon>
+                Editar
+              </button>
+              <button mat-button color="warn" (click)="deleteOportunidade(job.id)">
+                <mat-icon>delete</mat-icon>
+                Deletar
+              </button>
+            </mat-card-actions>
+          } @else {
+            <mat-card-actions>
+              <button mat-flat-button color="primary" (click)="inscrever(job.id)">
+                <mat-icon>
+                   <span class="material-symbols-outlined">
+              how_to_reg
+            </span>
+                </mat-icon>
+                Candidatar-se
+              </button>
+              <button mat-raised-button color="primary" (click)="verDetalhes(job)">Ver detalhes</button>
+            </mat-card-actions>
+          }
+
+        </mat-card>
+      }
+
+    }
+  </div>
+  <mat-paginator class="d-flex align-self-end"
+                 [length]="oportunidades.length"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[2, 6, 10]"
+                 (page)="onPageChange($event)">
+  </mat-paginator>
+
+</div>
